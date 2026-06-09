@@ -1,14 +1,20 @@
+// src/web-component.tsx
 import r2wc from '@r2wc/react-to-web-component';
-import Button from './components/Button';
+import ChatTrigger from './components/ChatTrigger';
+import ChatWindow from './components/ChatWindow';
 
-// Daftarkan properti yang ingin dilempar dari HTML ke React
-const WebComponentButton = r2wc(Button, {
-  props: { 
-    text: "string",        // Memetakan atribut 'text' ke props text (string)
-    initialCount: "number" // Memetakan atribut 'initial-count' ke props initialCount (number)
+// Daftarkan Tombol (tetap sama seperti sebelumnya)
+const WebChatTrigger = r2wc(ChatTrigger, { props: { text: "string" } });
+if (!customElements.get('chat-trigger')) {
+  customElements.define('chat-trigger', WebChatTrigger);
+}
+
+// Daftarkan Jendela Chat dengan PROPS 'open'
+const WebChatWindow = r2wc(ChatWindow, {
+  props: {
+    open: "string" // Kita terima string agar aman saat di-render lewat HTML biasa
   }
 });
-
-if (!customElements.get('react-button')) {
-  customElements.define('react-button', WebComponentButton);
+if (!customElements.get('chat-window')) {
+  customElements.define('chat-window', WebChatWindow);
 }

@@ -23,6 +23,8 @@ export default defineConfig(({ mode }) => {
         filename: 'remoteEntry.js', // Otomatis masuk ke dist/assets/remoteEntry.js
         exposes: {
           './Button': './src/components/Button.tsx',
+          './ChatTrigger': './src/components/ChatTrigger.tsx',
+          './ChatWindow': './src/components/ChatWindow.tsx',
         },
         shared: ['react', 'react-dom'],
       }),
